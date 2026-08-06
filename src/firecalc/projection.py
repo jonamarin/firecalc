@@ -54,12 +54,13 @@ def years_to_target(
     return None
 
 
-def monthly_savings_needed(target, years, starting_balance, annual_return) -> float:
+def monthly_savings_needed(
+    target: float, years: int, starting_balance: float, annual_return: float
+) -> float:
     n = years * 12
     rate = _monthly_rate(annual_return)
     if rate == 0:
         return (target - starting_balance) / n
-    return (target - starting_balance * (1 + rate) ** n) / (((1 + rate) ** n - 1) / rate)
-
-    
-   
+    return (target - starting_balance * (1 + rate) ** n) / (
+        ((1 + rate) ** n - 1) / rate
+    )
