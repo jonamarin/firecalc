@@ -1,6 +1,11 @@
 import pytest
 
-from firecalc import fire_number, project_net_worth, years_to_target
+from firecalc import (
+    fire_number,
+    monthly_savings_needed,
+    project_net_worth,
+    years_to_target,
+)
 
 
 def test_fire_number_default_withdrawal_rate():
@@ -32,6 +37,7 @@ def test_years_to_target_already_reached():
     )
     assert result == 0.0
 
+
 def test_years_to_target():
     result = years_to_target(
         starting_balance=10000,
@@ -41,6 +47,7 @@ def test_years_to_target():
     )
     assert result == 40.83
 
+
 def test_years_to_target_never_reached():
     result = years_to_target(
         starting_balance=100,
@@ -49,3 +56,19 @@ def test_years_to_target_never_reached():
         target=500_000,
     )
     assert result is None
+
+
+def test_monthly_savings_needed_round_trip():
+    target = 50_000
+    years = 5
+    starting_balance = 2_000
+    annual_return = 0.07
+
+    contribution = monthly_savings_needed(
+        target, years, starting_balance, annual_return
+    )
+    final_balance = project_net_worth(
+        starting_balance, contribution, annual_return, months=years * 12
+    )[-1]
+
+    assert final_balance == pytest.approx(target)
